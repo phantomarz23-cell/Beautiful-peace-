@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEACE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+  height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at top,#1e1b4b,#000 65%);
+  overflow:hidden;color:#fff;text-align:center;
+}
+/* floating lights */
+.dot{position:absolute;width:6px;height:6px;background:#fbbf24;border-radius:50%;opacity:.8;animation:float 6s infinite ease-in-out}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-40px)}100%{transform:translateY(0)}}
+.card{
+  padding:30px 22px;border-radius:24px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(10px);
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+  width:92%;max-width:420px;
+}
+.small{letter-spacing:4px;font-size:12px;color:#fbbf24;font-weight:bold}
+h1{
+  font-size:72px;line-height:1;margin:12px 0;
+  background:linear-gradient(90deg,#fbbf24,#ec4899,#8b5cf6,#22d3ee,#fbbf24);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 4s linear infinite;
+  text-shadow:0 0 30px rgba(236,72,153,.35);
+  letter-spacing:2px;
+}
+@keyframes shine{to{background-position:300% 0}}
+p{opacity:.85;font-size:15px;line-height:1.5}
+.btns{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{
+  border:0;padding:12px 18px;border-radius:30px;font-weight:bold;cursor:pointer;font-size:14px;
+}
+.pink{background:#ec4899;color:#fff}
+.gold{background:#fbbf24;color:#111}
+.white{background:#fff;color:#111}
+.colors{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.colors span{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid #fff}
+</style>
+</head>
+<body>
+<div class="dot" style="left:15%;top:20%"></div>
+<div class="dot" style="left:80%;top:30%;animation-delay:1s"></div>
+<div class="dot" style="left:25%;top:75%;animation-delay:2s"></div>
+<div class="dot" style="left:70%;top:80%;animation-delay:3s"></div>
+
+<div class="card">
+  <div class="small">✨ BEAUTIFUL NAME ✨</div>
+  <h1 id="name">PEACE</h1>
+  <p>Peace is not just a name,<br>it is a feeling. Calm, sweet & blessed.</p>
+  
+  <div class="btns">
+    <button class="pink" onclick="changeText()">✨ Change Style</button>
+    <button class="gold" onclick="share()">📤 Share</button>
+    <button class="white" onclick="copyName()">📋 Copy Name</button>
+  </div>
+
+  <div class="colors">
+    <span style="background:#ec4899" onclick="setColor('#ec4899','#fbbf24')"></span>
+    <span style="background:#22c55e" onclick="setColor('#22c55e','#84cc16')"></span>
+    <span style="background:#3b82f6" onclick="setColor('#3b82f6','#22d3ee')"></span>
+    <span style="background:#f97316" onclick="setColor('#f97316','#ef4444')"></span>
+    <span style="background:#fff" onclick="setColor('#ffffff','#cbd5e1')"></span>
+  </div>
+  <p id="msg" style="margin-top:12px;font-size:13px;color:#fbbf24"></p>
+</div>
+
+<script>
+let styles=[
+  "PEACE","P E A C E","✨ PEACE ✨","PEACE 💖","★ PEACE ★","PEACE 🌸"
+];
+let i=0;
+function changeText(){
+  i=(i+1)%styles.length;
+  document.getElementById('name').innerText=styles[i];
+}
+function setColor(a,b){
+  let el=document.getElementById('name');
+  el.style.background=`linear-gradient(90deg,${a},${b},${a})`;
+  el.style.webkitBackgroundClip='text';
+}
+function copyName(){
+  navigator.clipboard.writeText('PEACE');
+  document.getElementById('msg').innerText='✅ PEACE copied!';
+}
+function share(){
+  if(navigator.share){navigator.share({title:'PEACE',text:'Check this beautiful PEACE design! ✨ PEACE'})}
+  else{copyName()}
+}
+</script>
+</body>
+</html>
